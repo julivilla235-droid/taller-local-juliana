@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body onload="mostrarBienvenida()"> <!-- Se carga la función mostrarBienvenida() al cargar la página -->
+
+<div id="cerrarSesion"> <!-- Contenido de cerrarSesion() -->
+</div>
+
+<!-- Mensaje de bienvenida y acceso a perfil -->
+<div id="mensajeBienvenida" style="margin:16px 0; font-size:18px;"></div>
+
+<form action="" onsubmit="guardarTarea(event)">
+    <h3>Agregar Tarea</h3>
+    <input type="text" id="nuevaTarea" placeholder="Escribe una tarea" required>
+    <button type="submit">Agregar</button>
+</form>
+
+<table>
+    <thead>
+        <tr><th>Tarea</th></tr>
+    </thead>
+    <tbody id="listaTareas">
+    </tbody>
+</table>
+
+<!-- Modal para editar tarea -->
+<div id="editarModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h3>Editar Tarea</h3>
+        <input type="text" id="tareaEditada" style="width: 90%; padding: 4px; margin-bottom: 10px;" required>
+        <button onclick="guardarEdicion()">Guardar Cambios</button>
+    </div>
+</div>
+
+<script src="JS/scripts.js"></script>
+</body>
+</html>
